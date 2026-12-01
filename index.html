@@ -2670,6 +2670,20 @@
             resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
+
+       function extrairIdYouTube(urlOuId) {
+            if (!urlOuId) return null;
+            const texto = String(urlOuId).trim();
+
+            if (/^[a-zA-Z0-9_-]{11}$/.test(texto)) {
+                return texto;
+            }
+
+            const regex = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+            const match = texto.match(regex);
+            return match ? match[1] : null;
+        }
+
         function renderizarCards() {
             const termo = searchInput.value.toLowerCase();
             professionalsList.innerHTML = '';
@@ -2723,13 +2737,29 @@
                     badgesInfoHTML += `</div>`;
                 }
 
-                let midiaHTML = '';
+let midiaHTML = '';
                 if (prof.midia && prof.midia.trim() !== '') {
+                    const videoId = extrairIdYouTube(prof.midia);
                     midiaHTML += `<div class="card-midia-container" style="margin: 10px 0;">`;
-                    midiaHTML += `<a href="${prof.midia}" target="_blank" class="btn-social" style="background-color: #ff0000; color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem;">▶️ Fotos / Vídeos</a>`;
+
+                    if (videoId) {
+                        const capaAlta = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+                        const capaPadrao = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+
+                        midiaHTML += `
+                            <a href="${prof.midia}" target="_blank" rel="noopener noreferrer" style="display: block; border-radius: 8px; overflow: hidden; margin-bottom: 8px; aspect-ratio: 16 / 9; background-color: #0f172a;">
+                                <img src="${capaAlta}"
+                                     alt="Capa do vídeo de ${prof.nome}"
+                                     loading="lazy"
+                                     onerror="this.onerror=null; this.src='${capaPadrao}';"
+                                     style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                            </a>
+                        `;
+                    }
+
+                    midiaHTML += `<a href="${prof.midia}" target="_blank" rel="noopener noreferrer" class="btn-social" style="background-color: #ff0000; color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem;">▶️ Fotos / Vídeos</a>`;
                     midiaHTML += `</div>`;
                 }
-
                 let extraLinksHTML = '';
                 if (prof.instagram || prof.email) {
                     extraLinksHTML += `<div class="card-extra-links">`;
@@ -2885,3 +2915,4 @@
     </script>
 </body>
 </html>
+
