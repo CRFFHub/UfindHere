@@ -513,38 +513,44 @@
         <p>&copy; 2026 CRFFHub - UfindHere Produtos e Serviços. Todos os direitos reservados.</p>
     </footer>
 
-    <!-- Modal Anuncie Aqui -->
-    <div id="modalAnuncie" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:9999; align-items:center; justify-content:center; padding:16px;">
-      <div style="background:#ffffff; max-width:440px; width:100%; border-radius:12px; padding:24px; position:relative; box-shadow:0 10px 25px rgba(0,0,0,0.3); font-family:sans-serif; text-align:left;">
-        <button type="button" onclick="document.getElementById('modalAnuncie').style.display='none'" style="position:absolute; top:12px; right:14px; background:none; border:none; font-size:22px; cursor:pointer; color:#666;">&times;</button>
-        
-        <h3 style="margin:0 0 6px 0; color:#0f2a5e; font-size:20px;">Anuncie no UfindHere</h3>
-        <p style="margin:0 0 16px 0; color:#555; font-size:14px;">Preencha seus dados abaixo e entraremos em contato rapidamente.</p>
+   <!-- Modal Anuncie Aqui -->
+<div id="modalAnuncie" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:#ffffff; max-width:440px; width:100%; border-radius:12px; padding:24px; position:relative; box-shadow:0 10px 25px rgba(0,0,0,0.3); font-family:sans-serif; text-align:left;">
+    <button type="button" onclick="document.getElementById('modalAnuncie').style.display='none'" style="position:absolute; top:12px; right:14px; background:none; border:none; font-size:22px; cursor:pointer; color:#666;">&times;</button>
 
-        <form action="https://api.web3forms.com/submit" method="POST" style="display:flex; flex-direction:column; gap:12px;">
-          <input type="hidden" name="access_key" value="7fd0f40e-6326-46ff-bf8e-53f4c8846450">
-          <input type="hidden" name="subject" value="Novo Interessado em Anunciar - UFindHere">
-          <input type="hidden" name="from_name" value="Site UFindHere">
+    <h3 style="margin:0 0 6px 0; color:#0f2a5e; font-size:20px;">Anuncie no UfindHere</h3>
+    <p style="margin:0 0 16px 0; color:#555; font-size:14px;">Preencha seus dados abaixo e entraremos em contato rapidamente.</p>
 
-          <input type="text" name="name" placeholder="Seu nome ou nome do negócio" required style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:14px;">
-          <input type="text" name="whatsapp" placeholder="Seu WhatsApp com DDD (ex: 11 99999-9999)" required style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:14px;">
-          <input type="email" name="email" placeholder="Seu e-mail (opcional)" style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:14px;">
-          <textarea name="message" rows="3" placeholder="Qual serviço, comércio ou produto você gostaria de divulgar?" required style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:14px; resize:vertical;"></textarea>
+    <form id="formAnuncie" action="https://api.web3forms.com/submit" method="POST" style="display:flex; flex-direction:column; gap:12px;">
+      <input type="hidden" name="access_key" value="7fd0f40e-6326-46ff-bf8e-53f4c8846450">
+      <input type="hidden" name="subject" value="Novo Interessado em Anunciar - UFindHere">
+      <input type="hidden" name="from_name" value="Site UFindHere">
 
-          <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:12px; margin-bottom:4px; font-size:0.88rem; color:#334155;">
-              <p style="font-weight:700; color:#1e3a8a; margin-bottom:8px;">📋 Planos de Divulgação (Pagamento Único — Sem Comissão):</p>
-              <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:6px;">
-                  <li><strong>🛠️ Produtos e Serviços:</strong> 3 meses R$ 21 | 6 meses R$ 33 | <strong>1 ano R$ 49</strong></li>
-                  <li><strong>🏠 Imóveis e Terrenos:</strong> 3 meses R$ 21 | 6 meses R$ 33 | <strong>1 ano R$ 49</strong></li>
-                  <li><strong>🚗 Automóveis e Veículos:</strong> 4 meses R$ 27 | 6 meses R$ 42 | <strong>1 ano R$ 49</strong></li>
-              </ul>
-              <p style="font-size:0.78rem; color:#64748b; margin-top:8px;">* Inclui botão direto para WhatsApp, descrição detalhada e link para fotos/vídeos.</p>
-          </div>
+      <input type="text" id="anuncieNome" name="name" placeholder="Seu nome ou nome do negócio" required style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:14px;">
+      <input type="text" id="anuncieWhatsapp" name="whatsapp" placeholder="Seu WhatsApp com DDD (ex: 11 99999-9999)" required style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:14px;">
+      <input type="email" id="anuncieEmail" name="email" placeholder="Seu e-mail (opcional)" style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:14px;">
+      <textarea id="anuncieMensagem" name="message" rows="3" placeholder="Qual serviço, comércio ou produto você gostaria de divulgar?" required style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:14px; resize:vertical;"></textarea>
 
-          <button type="submit" style="background:#0f2a5e; color:#ffffff; border:none; padding:12px; border-radius:8px; font-size:15px; font-weight:bold; cursor:pointer;">Enviar Solicitação</button>
-        </form>
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:12px; margin-bottom:4px; font-size:0.88rem; color:#334155;">
+        <p style="font-weight:700; color:#1e3a8a; margin:0 0 8px 0;">📋 Planos de Divulgação (Pagamento Único — Sem Comissão):</p>
+        <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:6px;">
+          <li><strong>🛠️ Produtos e Serviços:</strong> 3 meses R$ 15 | 6 meses R$ 28 | <strong>1 ano R$ 40</strong></li>
+          <li><strong>🏠 Imóveis e Terrenos:</strong> 3 meses R$ 15 | 6 meses R$ 28 | <strong>1 ano R$ 40</strong></li>
+          <li><strong>🚗 Automóveis e Veículos:</strong> 4 meses R$ 18 | 6 meses R$ 28 | <strong>1 ano R$ 40</strong></li>
+        </ul>
+        <p style="font-size:0.78rem; color:#64748b; margin:8px 0 0 0;">* Inclui botão direto para WhatsApp, descrição detalhada e link para fotos/vídeos.</p>
       </div>
-    </div>
+
+      <button type="submit" style="background:#0f2a5e; color:#fff; border:none; border-radius:8px; padding:11px 14px; font-size:14px; font-weight:600; cursor:pointer;">
+        Enviar Interesse pelo Formulário
+      </button>
+
+      <button type="button" onclick="enviarAnuncioWhatsApp()" style="background:#16a34a; color:#fff; border:none; border-radius:8px; padding:11px 14px; font-size:14px; font-weight:600; cursor:pointer;">
+        💬 Falar Agora no WhatsApp do UFindHere
+      </button>
+    </form>
+  </div>
+</div>
 
     <script>
         // ESTRUTURA DOS 3 GRANDES GRUPOS
@@ -2884,7 +2890,7 @@ let midiaHTML = '';
 
         carregarGrupos();
 
-        // Direcionamento automático via URL ao carregar a página
+       // Direcionamento automático via URL ao carregar a página
         window.addEventListener('DOMContentLoaded', () => {
             const params = new URLSearchParams(window.location.search);
             const grupoParam = params.get('grupo');
@@ -2960,6 +2966,27 @@ let midiaHTML = '';
                 }
             }
         });
+
+        // Substitua pelo número oficial do WhatsApp do UFindHere (55 + DDD + número, apenas dígitos)
+        const WHATSAPP_UFINDHERE = "5511926310864";
+
+        function enviarAnuncioWhatsApp() {
+            const nome = document.getElementById("anuncieNome").value.trim();
+            const zap = document.getElementById("anuncieWhatsapp").value.trim();
+            const email = document.getElementById("anuncieEmail").value.trim();
+            const msg = document.getElementById("anuncieMensagem").value.trim();
+
+            const texto = [
+                "Olá! Quero anunciar no *UFindHere*:",
+                nome ? `• *Nome/Negócio:* ${nome}` : "",
+                zap ? `• *WhatsApp:* ${zap}` : "",
+                email ? `• *E-mail:* ${email}` : "",
+                msg ? `• *O que vou divulgar:* ${msg}` : ""
+            ].filter(Boolean).join("\n");
+
+            const url = `https://wa.me/${WHATSAPP_UFINDHERE}?text=${encodeURIComponent(texto)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
     </script>
 </body>
 </html>
