@@ -77,7 +77,7 @@
             font-weight: 700;
         }
 
-        /* 1. Grid de Grupos Principais */
+        /* 1. Grid de grps Principais */
         .groups-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -119,7 +119,7 @@
             border-color: #1e3a8a;
         }
 
-        /* 2. Painel de Categorias e Subgrupos */
+        /* 2. Painel de Categorias e sgrps */
         #subgroupsSection {
             display: none;
             background-color: #e0e7ff;
@@ -475,12 +475,12 @@
     <main class="container">
         <h2 class="section-label">1. Selecione a área desejada:</h2>
 
-        <!-- 1. Grupos Principais -->
+        <!-- 1. grps Principais -->
         <div class="groups-grid" id="groupsContainer">
             <!-- Gerado automaticamente pelo JavaScript -->
         </div>
 
-        <!-- 2. Categorias e Subgrupos -->
+        <!-- 2. Categorias e sgrps -->
         <section id="subgroupsSection">
             <div class="subgroups-header" id="subgroupsTitle">2. Escolha a especialidade:</div>
             <div class="subgroups-list" id="categoriesList" style="display: none;">
@@ -488,7 +488,7 @@
             </div>
             <div id="subgroupsSublabel" class="categories-sublabel" style="display: none;">3. Escolha a especialidade:</div>
             <div class="subgroups-list" id="subgroupsContainer">
-                <!-- Subgrupos gerados automaticamente pelo JavaScript -->
+                <!-- sgrps gerados automaticamente pelo JavaScript -->
             </div>
         </section>
 
@@ -553,15 +553,16 @@
 </div>
 
     <script>
-        // ESTRUTURA DOS 3 GRANDES GRUPOS
+        // ESTRUTURA DOS 3 GRANDES grpS
         const estruturaCategorias = [
             
             {
-                grupo: "Automóveis e Veículos",
+                grp: "Veículos",
                 icone: "🚗🏍️",
-                subgrupos: [
-                    "Carros",
-                    "Motos",
+                sgrps: [
+                    //"Carros",
+                    //"Motos",
+                    "Carros e Motos", 
                     "Peças e Acessórios",
                     "Vendidos",
                     "Corretor de Seguros"
@@ -569,31 +570,32 @@
             },
   
             {
-                grupo: "Imóveis e Terrenos",
+                grp: "Imóveis e Terrenos",
                 icone: "🏢🏡",
-                subgrupos: [
-                    "Casas|Apartamentos à Venda",
-                    "Terrenos e Lotes",
+                sgrps: [
+                    //"Casas|Apartamentos à Venda",
+                    //"Terrenos e Lotes",
+                    "Imóveis à Venda",
                     "Locação Residencial|Comercial",
                     "Corretor de Imóveis"
                 ]
             },
             
             {
-                grupo: "Produtos e Serviços",
+                grp: "Produtos e Serviços",
                 icone: "📦🛠️",
                 categorias: [
                     
                     {
                         nome: "Assessoria Contábil e Jurídica",
                         icone: "⚖️",
-                        subgrupos: ["Contadores", "Advogados"]
+                        sgrps: ["Contadores", "Advogados"]
                     },
 
                     {
                         nome: "Auto Oficinas",
                         icone: "🔧🚗",
-                        subgrupos: ["Auto Center|Borracharia","Auto Elétrica", "Mecânicos"]
+                        sgrps: ["Auto Center|Borracharia","Auto Elétrica", "Mecânicos"]
                     },
 
                   
@@ -602,7 +604,7 @@
                    {
                         nome: "Eventos, Foto e Marketing Digital",
                         icone: "🍹🎥🎵",
-                        subgrupos: [
+                        sgrps: [
                              "Buffet",                            
                              "Decoração e Organização de Eventos",
                              "Espaços e Salões", 
@@ -615,14 +617,14 @@
                     {
                         nome: "Gastronomia e Alimentação",
                         icone: "🍽️",
-                        subgrupos: ["Bolos, Doces e Confeitaria","Marmitas e Refeições", "Salgados e Festas"]
+                        sgrps: ["Bolos, Doces e Confeitaria","Marmitas e Refeições", "Salgados e Festas"]
                     },
                     
 
                     {
                         nome: "Kids, Idosos e Pets",
                         icone: "👶👵🐾",
-                        subgrupos: [
+                        sgrps: [
                             // Kids & Maternidade
                             //"Babás e Cuidadores Infantis",
                             //"Recreadores e Animação Infantil",
@@ -640,7 +642,7 @@
                     {
                         nome: "Obras, Reparos e Limpeza",
                         icone: "🔨🧹🏠",
-                        subgrupos: [
+                        sgrps: [
                             "Eletricistas e Encanadores",
                             "Engenheiros e Arquitetos",  
                             "Gesseiros e Pintores",
@@ -656,14 +658,14 @@
                     {
                         nome: "Tecnologia e Assistência Técnica",
                         icone: "🔧💻",
-                        subgrupos: ["Assistência Técnica","Conserto Celular", "Suporte Tecnologia"]
+                        sgrps: ["Assistência Técnica","Conserto Celular", "Suporte Tecnologia"]
                     },
 
 
                     {
                         nome: "Transporte e Logística",
                         icone: "🚚",
-                        subgrupos: ["Entregas e Mudanças", "Vans e Fretados","Táxi e Aplicativo"]
+                        sgrps: ["Entregas e Mudanças", "Vans e Fretados","Táxi e Aplicativo"]
                     },
                     
 
@@ -671,7 +673,7 @@
                      {
                         nome: "Saúde e Beleza",
                         icone: "🩺💅",
-                        subgrupos: ["Cabeleireiro","Cosméticos e Perfumaria","Estúdios e Academias","Fisioterapeuta",
+                        sgrps: ["Cabeleireiro","Cosméticos e Perfumaria","Estúdios e Academias","Fisioterapeuta",
                                     "Manicure,Pedicure,Podóloga","Nutricionistas","Personal Trainer","Psicologia"]
                     }
                 ]
@@ -683,7 +685,7 @@
             // Imóveis e Terrenos
             {
                 nome: "Mini Chácara - Terreno em Mairiporã (1.175 m²)",
-                subgrupo: "Terrenos e Lotes",
+                sgrp: "Imóveis à Venda",
                 regiao: "Mairiporã - SP",
                 valor: "R$ 190.000,00",
                 ano: "",
@@ -699,7 +701,7 @@
            
             {
                 nome: "Terreno no Cond. Elementum Atibaia (360 m²)",
-                subgrupo: "Terrenos e Lotes",
+                sgrp: "Imóveis à Venda",
                 regiao: "Atibaia - SP",
                 valor: "R$ 350.000,00",
                 ano: "",
@@ -715,7 +717,7 @@
             
             {
                 nome: "Casa Térrea em Condomínio à Venda na Vila Constança – 2 Quartos, 39 m² – R$ 230.000 – Aceita Negociação",
-                subgrupo: "Casas|Apartamentos à Venda",
+                sgrp: "Imóveis à Venda",
                 regiao: "Zona Norte São Paulo- SP",
                 valor: "R$ 230.000,00",
                 ano: "",
@@ -732,7 +734,7 @@
  
             {
                 nome: "Casa com Piscina, Churrasqueira e Garagem p/ 5 Carros(Bertioga Temporada)",
-                subgrupo:"Locação Residencial|Comercial",
+                sgrp:"Locação Residencial|Comercial",
                 regiao: "Bertioga - SP",
                 valor: "R$ 850,00",
                 ano: "",
@@ -742,13 +744,13 @@
                 whatsapp: "5511996216250",
                 instagram: "", 
                 email: "",
-                resumo: "Bertioga - SP (Bairro Vista Linda, a cerca de 1 km da praia) — Casa para aluguel por temporada e fins de semana com piscina (com cascata e guarda-corpo em vidro), área gourmet/coberta, amplo pátio murado e garagem para até 5 carros. Conta com sala com sofá, TV e ventilador de teto, cozinha com frigorífico, fogão e mesa de refeições, casa de banho e quartos com treliches/beliches para acomodar grupos. Localizada na Rua Aprovada 609, nº 0280 (CEP: 11259-075). Diária de R$ 850,00 para até 10 pessoas (acima de 10 pessoas, acréscimo de R$ 85,00 por pessoa/diária). (Natal|Ano Novo 2026 já alugados) Falar com Jonas"
+                resumo: "Bertioga - SP (Bairro Vista Linda, a cerca de 1 km da praia) — Casa para aluguel por temporada e fins de semana com piscina (com cascata e guarda-corpo em vidro), área gourmet/coberta, amplo pátio murado e garagem para até 5 carros. Conta com sala com sofá, TV e ventilador de teto, cozinha com frigorífico, fogão e mesa de refeições, casa de banho e quartos com treliches/beliches para acomodar grps. Localizada na Rua Aprovada 609, nº 0280 (CEP: 11259-075). Diária de R$ 850,00 para até 10 pessoas (acima de 10 pessoas, acréscimo de R$ 85,00 por pessoa/diária). (Natal|Ano Novo 2026 já alugados) Falar com Jonas"
             },
 
 
             {
                 nome: "Anderson Siqueira | CRECI 229498-F",
-                subgrupo: "Corretor de Imóveis",
+                sgrp: "Corretor de Imóveis",
                 regiao: "Grande São Paulo, Piracicaba e Região",
                 valor: "",
                 ano: "",
@@ -763,7 +765,7 @@
 
            {
                 nome: "P5 Estratégias e Soluções Imobiliárias",
-                subgrupo: "Corretor de Imóveis",
+                sgrp: "Corretor de Imóveis",
                 regiao: "Guarulhos e região|",
                 valor: "",
                 ano: "",
@@ -782,7 +784,7 @@
             
             {
                 nome: "Ford Ka 1.0 SE Flex Manual 2016/2017 - Branco - Particular / 76 mil km / IPVA 2026 Pago",
-                subgrupo: "Vendidos",
+                sgrp: "Vendidos",
                 regiao: "Guarulhos - Estado de São Paulo",
                 valor: "R$ 37.000,00",
                 ano: "2016/2017",
@@ -798,7 +800,7 @@
 
             {
                 nome: "Renault Logan 1.0 Zen Flex Manual 2021/2022 - Prata - Particular / 54 mil km / manutenção em dia",
-                subgrupo: "Carros",
+                sgrp: "Carros e Motos",
                 regiao: "Guarulhos - Estado de São Paulo",
                 valor: "R$ 54.900,00",
                 ano: "2021/2022",
@@ -814,7 +816,7 @@
    
            {
                 nome: "Volkswagen Fox 1.6 2012/2013 - Recém-Revisado (Mais de R$ 2 mil em manutenção) - R$ 34.000",
-                subgrupo: "Carros",
+                sgrp:"Carros e Motos",
                 regiao: "São Caetano do Sul - Estado de São Paulo",
                 valor: "R$ 34.000,00",
                 ano: "2012/2013",
@@ -830,7 +832,7 @@
 
               {
                 nome: "Honda CB 300F Twister ABS 2023/2024 – 19.000 km – IPVA 2026 Pago",
-                subgrupo: "Motos",
+                sgrp: "Carros e Motos",
                 regiao: "São Paulo",
                 valor: "R$ 24.700,00",
                 ano: "2023/2024",
@@ -845,7 +847,7 @@
 
             {
                 nome: "Ofir Seguros",
-                subgrupo: "Corretor de Seguros",
+                sgrp: "Corretor de Seguros",
                 regiao: "Brasil",
                 valor: "",
                 ano: "",
@@ -860,7 +862,7 @@
             
            {
                 nome: "And&Con Corretora de Seguros",
-                subgrupo: "Corretor de Seguros",
+                sgrp: "Corretor de Seguros",
                 regiao: "Brasil",
                 valor: "",
                 ano: "",
@@ -876,7 +878,7 @@
             
              {
                 nome: "TecSeg Consultoria Seguros e Convenios",
-                subgrupo: "Corretor de Seguros",
+                sgrp: "Corretor de Seguros",
                 regiao: "Brasil",
                 valor: "",
                 ano: "",
@@ -893,7 +895,7 @@
             // Construção, Reforma e Decoração
             {
                 nome: "Eng. Pedro Henrique Trindade",
-                subgrupo: "Engenheiros e Arquitetos",
+                sgrp: "Engenheiros e Arquitetos",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -907,7 +909,7 @@
             },
             {
                 nome: "Trado Arquitetura (Thiago Prado)",
-                subgrupo: "Engenheiros e Arquitetos",
+                sgrp: "Engenheiros e Arquitetos",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -921,7 +923,7 @@
             },
             {
                 nome: "Alessandro Cosme | Arquiteto",
-                subgrupo: "Engenheiros e Arquitetos",
+                sgrp: "Engenheiros e Arquitetos",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -935,7 +937,7 @@
             },
             {
                 nome: "Bortan Arquitetura",
-                subgrupo: "Engenheiros e Arquitetos",
+                sgrp: "Engenheiros e Arquitetos",
                 regiao: "São Paulo - Brasil e Exterior",
                 valor: "",
                 ano: "",
@@ -950,7 +952,7 @@
 
             {
                 nome: "Reggie Gonzaga | Arquiteto",
-                subgrupo: "Engenheiros e Arquitetos",
+                sgrp: "Engenheiros e Arquitetos",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -964,7 +966,7 @@
             },
             {
                 nome: "DBA Reformas (Donizete)",
-                subgrupo: "Pedreiros e Instaladores de Piso",
+                sgrp: "Pedreiros e Instaladores de Piso",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -979,7 +981,7 @@
 
             {
                 nome: "Silvio Alves Empreiteiro",
-                subgrupo: "Pedreiros e Instaladores de Piso",
+                sgrp: "Pedreiros e Instaladores de Piso",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -994,7 +996,7 @@
              
             {
                 nome: "WP Construções e Reforma| Webert",
-                subgrupo: ["Pedreiros e Instaladores de Piso","Gesseiros e Pintores"],
+                sgrp: ["Pedreiros e Instaladores de Piso","Gesseiros e Pintores"],
                 regiao: "Grande São Paulo e Todo o Brasil",
                 valor: "",
                 ano: "",
@@ -1009,7 +1011,7 @@
 
             {
                 nome: "RBA Reformas (Rodrigo)",
-                subgrupo: "Pedreiros e Instaladores de Piso",
+                sgrp: "Pedreiros e Instaladores de Piso",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1023,7 +1025,7 @@
             },
             {
                 nome: "Santa Reformas (Severino)",
-                subgrupo: ["Pedreiros e Instaladores de Piso"],
+                sgrp: ["Pedreiros e Instaladores de Piso"],
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1037,7 +1039,7 @@
             },
             {
                 nome: "DHD Vidros (Denis)",
-                subgrupo: "Marcenaria e Vidraceiros",
+                sgrp: "Marcenaria e Vidraceiros",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1052,7 +1054,7 @@
 
             {
                 nome: "Santana Glass Vidros e Decorações",
-                subgrupo: "Marcenaria e Vidraceiros",
+                sgrp: "Marcenaria e Vidraceiros",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1068,7 +1070,7 @@
 
             {
                 nome: "Marcenária FV|Flávio",
-                subgrupo: "Marcenaria e Vidraceiros",
+                sgrp: "Marcenaria e Vidraceiros",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1084,7 +1086,7 @@
 
             {
                 nome: "Manu Móveis Planejados",
-                subgrupo: "Marcenaria e Vidraceiros",
+                sgrp: "Marcenaria e Vidraceiros",
                 regiao: "Guarulhos e Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1099,7 +1101,7 @@
             
             {
                 nome: "Marcenaria Siqueira Filho",
-                subgrupo: "Marcenaria e Vidraceiros",
+                sgrp: "Marcenaria e Vidraceiros",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1115,7 +1117,7 @@
 
             {
                 nome: "Java Marcenária",
-                subgrupo: "Marcenaria e Vidraceiros",
+                sgrp: "Marcenaria e Vidraceiros",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1131,7 +1133,7 @@
 
             {
                 nome: "Augusto e Wilson Marceneiros",
-                subgrupo: "Marcenaria e Vidraceiros",
+                sgrp: "Marcenaria e Vidraceiros",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1147,7 +1149,7 @@
 
             {
                 nome: "Mathias Laminados e Vinílicos",
-                subgrupo: "Pedreiros e Instaladores de Piso",
+                sgrp: "Pedreiros e Instaladores de Piso",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1161,7 +1163,7 @@
             },
             {
                 nome: "Gil Gesseiro",
-                subgrupo: "Gesseiros e Pintores",
+                sgrp: "Gesseiros e Pintores",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1175,7 +1177,7 @@
             },
             {
                 nome: "CRF Pinturas",
-                subgrupo: ["Pedreiros e Instaladores de Piso","Gesseiros e Pintores"],
+                sgrp: ["Pedreiros e Instaladores de Piso","Gesseiros e Pintores"],
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1189,7 +1191,7 @@
             },
             {
                 nome: "Vagner Pinturas",
-                subgrupo: "Gesseiros e Pintores",
+                sgrp: "Gesseiros e Pintores",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1203,7 +1205,7 @@
             },
             {
                 nome: "Alê Marido de Aluguel",
-                subgrupo: ["Reparos e Manutenção","Eletricistas e Encanadores"],
+                sgrp: ["Reparos e Manutenção","Eletricistas e Encanadores"],
                 regiao: "Guarulhos e Região",
                 valor: "",
                 ano: "",
@@ -1219,7 +1221,7 @@
 
            {
                 nome: "Ronaldo Telas e Mosquiteiros",
-                subgrupo: "Redes de Proteção",
+                sgrp: "Redes de Proteção",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1234,7 +1236,7 @@
 
            {
                 nome: "Lima Redes",
-                subgrupo: "Redes de Proteção",
+                sgrp: "Redes de Proteção",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1250,7 +1252,7 @@
 
             {
                 nome: "ALM Redes de Proteção",
-                subgrupo: "Redes de Proteção",
+                sgrp: "Redes de Proteção",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1266,7 +1268,7 @@
 
            {
                 nome: "Keko Elétrica",
-                subgrupo: "Eletricistas e Encanadores",
+                sgrp: "Eletricistas e Encanadores",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1282,7 +1284,7 @@
              
            {
                 nome: "Ulisses Serviços em Elétrica",
-                subgrupo: "Eletricistas e Encanadores",
+                sgrp: "Eletricistas e Encanadores",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1299,7 +1301,7 @@
  
             {
                 nome: "Jaime Encanador",
-                subgrupo: "Eletricistas e Encanadores",
+                sgrp: "Eletricistas e Encanadores",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1316,7 +1318,7 @@
 
             {
                 nome: "Reparatudo|Wilson",
-                subgrupo: ["Reparos e Manutenção","Eletricistas e Encanadores"],
+                sgrp: ["Reparos e Manutenção","Eletricistas e Encanadores"],
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1332,7 +1334,7 @@
 
            {
                 nome: "Jefferson Manutenções",
-                subgrupo: ["Reparos e Manutenção","Eletricistas e Encanadores"],
+                sgrp: ["Reparos e Manutenção","Eletricistas e Encanadores"],
                 regiao: "Guarulhos e Região",
                 valor: "",
                 ano: "",
@@ -1347,7 +1349,7 @@
 
            {
                 nome: "José Alemão",
-                subgrupo: ["Reparos e Manutenção","Eletricistas e Encanadores"],
+                sgrp: ["Reparos e Manutenção","Eletricistas e Encanadores"],
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1364,7 +1366,7 @@
             // Assessoria Contábil e Jurídica
             {
                 nome: "Menezes O Contador",
-                subgrupo: "Contadores",
+                sgrp: "Contadores",
                 regiao: "São Paulo e Atendimento Online",
                 valor: "",
                 ano: "",
@@ -1374,11 +1376,11 @@
                 whatsapp: "5511965560431",
                 instagram: "https://linkedin.com/in/menezesocontador",
                 email: "menezeselourenco@gmail.com",
-                resumo: "Mais de 17 anos de experiência, especialista na Creator Economy e fundador do Grupo Menezes. Assessoria contábil, financeira e treinamentos empresariais para criadores de conteúdo e empreendedores."
+                resumo: "Mais de 17 anos de experiência, especialista na Creator Economy e fundador do grp Menezes. Assessoria contábil, financeira e treinamentos empresariais para criadores de conteúdo e empreendedores."
             },
             {
                 nome: "Daniela Nobre Advogados",
-                subgrupo: "Advogados",
+                sgrp: "Advogados",
                 regiao: "Brasil",
                 valor: "",
                 ano: "",
@@ -1392,7 +1394,7 @@
             },
             {
                 nome: "Dr. Renan Rico Diniz",
-                subgrupo: "Advogados",
+                sgrp: "Advogados",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1408,7 +1410,7 @@
             // Limpeza e Organização
             {
                 nome: "Dona Aparecida",
-                subgrupo:"Faxineiras e Diaristas",
+                sgrp:"Faxineiras e Diaristas",
                 regiao: "Zona Norte - São Paulo e Guarulhos",
                 valor: "",
                 ano: "",
@@ -1422,7 +1424,7 @@
             },
             {
                 nome: "Dona Neta",
-                subgrupo:"Faxineiras e Diaristas",
+                sgrp:"Faxineiras e Diaristas",
                 regiao: "Zona Norte - São Paulo",
                 valor: "",
                 ano: "",
@@ -1437,7 +1439,7 @@
 
             {
                 nome: "Jet Clean Limpeza e Higienização |Jaun",
-                subgrupo: "Higienização de Estofados",
+                sgrp: "Higienização de Estofados",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1452,7 +1454,7 @@
 
             {
                 nome: "Dr. Clean Limpeza e Higienização | Paulo",
-                subgrupo: "Higienização de Estofados",
+                sgrp: "Higienização de Estofados",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -1469,7 +1471,7 @@
             // Saúde e Beleza
             {
                 nome: "We Move Fisioterapia e Pilates",
-                subgrupo: ["Fisioterapeuta","Estúdios e Academias"],
+                sgrp: ["Fisioterapeuta","Estúdios e Academias"],
                 regiao: "Zona Norte - São Paulo",
                 valor: "",
                 ano: "",
@@ -1484,7 +1486,7 @@
             
             {
                 nome: "Alinhe-se Pilates e Fisioterapia",
-                subgrupo: ["Fisioterapeuta","Estúdios e Academias"],
+                sgrp: ["Fisioterapeuta","Estúdios e Academias"],
                 regiao: "Zona Norte - São Paulo",
                 valor: "",
                 ano: "",
@@ -1499,7 +1501,7 @@
 
             {
                 nome: "Denis Tosta|Fisioterapeuta e Quiropraxista",
-                subgrupo: "Fisioterapeuta",
+                sgrp: "Fisioterapeuta",
                 regiao: "Rua Capricho 1196 - Tucuruvi - Zona Norte - São Paulo",
                 valor: "",
                 ano: "",
@@ -1515,7 +1517,7 @@
 
              {
                 nome: "Thaís Leal - Pilates Studio e Centro de Treinamento",
-                subgrupo: "Estúdios e Academias",
+                sgrp: "Estúdios e Academias",
                 regiao: "Av. Guapira, 1294 - Sala 3 e 4 - Tucuruvi - Zona Norte - São Paulo",
                 valor: "",
                 ano: "",
@@ -1531,7 +1533,7 @@
 
             {
                 nome: "Camila Gimenes - Personal",
-                subgrupo: "Personal Trainer",
+                sgrp: "Personal Trainer",
                 regiao: "Zona Norte - São Paulo",
                 valor: "",
                 ano: "",
@@ -1545,7 +1547,7 @@
             },
             {
                 nome: "Guapastore Cosméticos e Acessórios",
-                subgrupo: "Cosméticos e Perfumaria",
+                sgrp: "Cosméticos e Perfumaria",
                 regiao: "Todo o Brasil (Envio) / São Paulo",
                 valor: "",
                 ano: "",
@@ -1559,7 +1561,7 @@
             },
             {
                 nome: "Salão Casa Nova (Alex)",
-                subgrupo: "Cabeleireiro",
+                sgrp: "Cabeleireiro",
                 regiao: "Zona Norte - São Paulo",
                 valor: "",
                 ano: "",
@@ -1573,7 +1575,7 @@
             },
             {
                 nome: "Trevisan Barber (Thiago)",
-                subgrupo: "Cabeleireiro",
+                sgrp: "Cabeleireiro",
                 regiao: "Zona Norte - São Paulo",
                 valor: "",
                 ano: "",
@@ -1587,7 +1589,7 @@
             },
             {
                 nome: "Adriana Lima Nails",
-                subgrupo: "Manicure,Pedicure,Podóloga",
+                sgrp: "Manicure,Pedicure,Podóloga",
                 regiao: "Zona Norte - São Paulo e Região",
                 valor: "",
                 ano: "",
@@ -1601,7 +1603,7 @@
             },
             {
                 nome: "Ruana Correa Nails",
-                subgrupo: "Manicure,Pedicure,Podóloga",
+                sgrp: "Manicure,Pedicure,Podóloga",
                 regiao: "Guarulhos, Zona Norte São Paulo e Região",
                 valor: "",
                 ano: "",
@@ -1616,7 +1618,7 @@
 
             {
                 nome: "Estúdio Bella Forever",
-                subgrupo: ["Manicure,Pedicure,Podóloga","Cabeleireiro"],
+                sgrp: ["Manicure,Pedicure,Podóloga","Cabeleireiro"],
                 regiao: "Av Guapira Tucuruvi - Zona Norte",
                 valor: "",
                 ano: "",
@@ -1631,7 +1633,7 @@
 
             {
                 nome: "Roseli Podóloga",
-                subgrupo: "Manicure,Pedicure,Podóloga",
+                sgrp: "Manicure,Pedicure,Podóloga",
                 regiao: "Guarulhos e Zona Norte",
                 valor: "",
                 ano: "",
@@ -1647,7 +1649,7 @@
              
              {
                 nome: "Jaque Podologia",
-                subgrupo: "Manicure,Pedicure,Podóloga",
+                sgrp: "Manicure,Pedicure,Podóloga",
                 regiao: "Zona Norte",
                 valor: "",
                 ano: "",
@@ -1664,7 +1666,7 @@
 
             {
                 nome: "Solange Alves Podóloga",
-                subgrupo: "Manicure,Pedicure,Podóloga",
+                sgrp: "Manicure,Pedicure,Podóloga",
                 regiao: "Zona Norte",
                 valor: "",
                 ano: "",
@@ -1681,7 +1683,7 @@
 
              {
                 nome: "Fátima Cristina da Silva",
-                subgrupo: "Psicologia",
+                sgrp: "Psicologia",
                 regiao: "Presencial São Paulo e Online para todo o Brasil",
                 valor: "",
                 ano: "",
@@ -1696,7 +1698,7 @@
              
              {
                 nome: "Ingrid Almeida",
-                subgrupo: "Psicologia",
+                sgrp: "Psicologia",
                 regiao: "Atendimento Online para todo o Brasil",
                 valor: "",
                 ano: "",
@@ -1711,7 +1713,7 @@
 
             {
                 nome: "Danilo Grizilli",
-                subgrupo: "Nutricionistas",
+                sgrp: "Nutricionistas",
                 regiao: "Atendimento Online e Presencial",
                 valor: "",
                 ano: "",
@@ -1725,7 +1727,7 @@
             },
             {
                 nome: "Sara Barbosa",
-                subgrupo: "Nutricionistas",
+                sgrp: "Nutricionistas",
                 regiao: "Atendimento Online e Presencial",
                 valor: "",
                 ano: "",
@@ -1741,7 +1743,7 @@
              // Idosos        
             {
                 nome: " CSS Cadastro Cuidadores",
-                subgrupo: "Cuidadores de Idosos",
+                sgrp: "Cuidadores de Idosos",
                 regiao: " Zona Norte - São Paulo",
                 valor: "",
                 ano: "",
@@ -1757,7 +1759,7 @@
 
            {
                 nome: " Cuidadora Natalia",
-                subgrupo: "Cuidadores de Idosos",
+                sgrp: "Cuidadores de Idosos",
                 regiao: "São Paulo",
                 valor: "",
                 ano: "",
@@ -1774,7 +1776,7 @@
 
              {
                 nome: "Pediatria: Angela Caetano CRM 38024/SP e Dr.Sergio Varella 32404-SP",
-                subgrupo: "Pediatras",
+                sgrp: "Pediatras",
                 regiao: "Zona Norte - São Paulo",
                 valor: "",
                 ano: "",
@@ -1789,7 +1791,7 @@
  
             {
                 nome: "Clínica Infantil Bambini",
-                subgrupo: "Pediatras",
+                sgrp: "Pediatras",
                 regiao: "Zona Norte - São Paulo",
                 valor: "",
                 ano: "",
@@ -1806,7 +1808,7 @@
             // Pets
             {
                 nome: " Xodó & Bichos",
-                subgrupo: "Veterinários",
+                sgrp: ["Veterinários","Banho e Tosa"],
                 regiao: "Guarulhos, Zona Norte - São Paulo e Região",
                 valor: "",
                 ano: "",
@@ -1819,11 +1821,24 @@
                 resumo: "✨| Aberto das 8h às 22h🐶| Clínica, Banho & Tosa, Fisioterapia e Reabilitação.💚| Há 17 anos amando o seu pet.📍| Centro, Guarulhos-SP."
             },
 
-
+            {
+                nome: "Clínica Veterinária Esperança",
+                sgrp: ["Veterinários","Banho e Tosa"],
+                regiao: "Zona Norte Vila Medeiros e Região",
+                valor: "",
+                ano: "",
+                km: "",
+                midia:"",
+                telefone: "(11) 96412-4136",
+                whatsapp: "5511964124136",
+                instagram: "clinicavetesperanca",
+                email: "",
+                resumo: "✨| 💉 Vacinas • Castração • Consultas • Exames🛁 Banho & Tosa em ambiente acolhedor e seguro| Rua da Esperança 633."
+            },
 
              {
                 nome: " Milena Milossi",
-                subgrupo: "Veterinários",
+                sgrp: "Veterinários",
                 regiao: " Zona Norte - São Paulo e Região",
                 valor: "",
                 ano: "",
@@ -1835,11 +1850,27 @@
                 email: "",
                 resumo: "Veterinária com muitos anos de experiência, atendimento a domicílio."
             },
+            
 
+            {
+                nome: " Banho e Tosa Cantinho Pets",
+                sgrp: "Banho e Tosa",
+                regiao: " Zona Norte - e Região",
+                valor: "",
+                ano: "",
+                km: "",
+                midia:"",
+                telefone: "(11) 95491-5706",
+                whatsapp: "5511954915706",
+                instagram: "",
+                email: "",
+                resumo: "banho e Tosa - Rua Cometa 63|Vila Nivi ."
+            },
+  
             
             {
                 nome: " Banho e Tosa Mini",
-                subgrupo: "Banho e Tosa",
+                sgrp: "Banho e Tosa",
                 regiao: " Zona Norte - e Região",
                 valor: "",
                 ano: "",
@@ -1855,7 +1886,7 @@
 
             {
                 nome: " Honey Pet House|NinaPetsitter",
-                subgrupo:"Cuidadores de Pets",
+                sgrp:"Cuidadores de Pets",
                 regiao: " Guarulhos - Zona Norte e Proximidades",
                 valor: "",
                 ano: "",
@@ -1871,7 +1902,7 @@
 
            {
                 nome: "Pet Sitter Tati",
-                subgrupo: "Cuidadores de Pets",
+                sgrp: "Cuidadores de Pets",
                 regiao: "Zona Norte & Centro",
                 valor: "",
                 ano: "",
@@ -1889,7 +1920,7 @@
 
             {
                 nome: "Escola Meu Quintal - Berçário Infantil e Fundamental I",
-                subgrupo:"Escolas Infantis e Berçários",
+                sgrp:"Escolas Infantis e Berçários",
                 regiao: " Guarulhos - Zona Norte e Proximidades",
                 valor: "",
                 ano: "",
@@ -1905,7 +1936,7 @@
 
            {
                 nome: "Escola Fagotti - Infantil e Bercário",
-                subgrupo:"Escolas Infantis e Berçários",
+                sgrp:"Escolas Infantis e Berçários",
                 regiao: " Zona Norte e Proximidades",
                 valor: "",
                 ano: "",
@@ -1921,7 +1952,7 @@
 
            {
                 nome: "Alegria da Vila - berçário & educação infantil",
-                subgrupo:"Escolas Infantis e Berçários",
+                sgrp:"Escolas Infantis e Berçários",
                 regiao: " Zona Norte e Proximidades",
                 valor: "",
                 ano: "",
@@ -1937,7 +1968,7 @@
 
             {
                 nome: "Colegio Mundo em Ação",
-                subgrupo:"Escolas Infantis e Berçários",
+                sgrp:"Escolas Infantis e Berçários",
                 regiao: " Zona Norte e Proximidades",
                 valor: "",
                 ano: "",
@@ -1953,7 +1984,7 @@
 
             {
                 nome: "Colégio Américo Melo",
-                subgrupo:"Escolas Infantis e Berçários",
+                sgrp:"Escolas Infantis e Berçários",
                 regiao: " Zona Norte e Proximidades",
                 valor: "",
                 ano: "",
@@ -1971,7 +2002,7 @@
 
             {
                 nome: "Oficina do Marcos",
-                subgrupo: "Mecânicos",
+                sgrp: "Mecânicos",
                 regiao: "Vila Galvão - Guarulhos, Zona Norte - São Paulo e Região",
                 valor: "",
                 ano: "",
@@ -1986,7 +2017,7 @@
 
             {
                 nome: "ToyoCar Serviços Automotivos",
-                subgrupo: "Mecânicos",
+                sgrp: "Mecânicos",
                 regiao: "Zona Norte - São Paulo e Região",
                 valor: "",
                 ano: "",
@@ -2001,7 +2032,7 @@
 
             {
                 nome: "DIGO AUTOMECÂNICA",
-                subgrupo: "Mecânicos",
+                sgrp: "Mecânicos",
                 regiao: "Av. Sezefredo Fagundes, 712 - Zona Norte - São Paulo e Região",
                 valor: "",
                 ano: "",
@@ -2017,7 +2048,7 @@
 
            {
                 nome: "Auto Elétrico Comandante",
-                subgrupo: "Auto Elétrica",
+                sgrp: "Auto Elétrica",
                 regiao: "Rua. Doutor Nicolino Morena, 189 - Zona Norte - São Paulo e Região",
                 valor: "",
                 ano: "",
@@ -2032,7 +2063,7 @@
 
             {
                 nome: "Sergio Serviços Automotivos e Borracharia",
-                subgrupo: "Auto Center|Borracharia",
+                sgrp: "Auto Center|Borracharia",
                 regiao: "Rua das Gamboas, 628, Vila Mazzei - Zona Norte - São Paulo e Região",
                 valor: "",
                 ano: "",
@@ -2048,7 +2079,7 @@
 
             {
                 nome: "Carserv Pneus",
-                subgrupo: "Auto Center|Borracharia",
+                sgrp: "Auto Center|Borracharia",
                 regiao: "Av Guapira, 1625, Jaçanã - Zona Norte e Região",
                 valor: "",
                 ano: "",
@@ -2063,7 +2094,7 @@
 
             {
                 nome: "Doutor insulfilm ",
-                subgrupo: "Auto Center|Borracharia",
+                sgrp: "Auto Center|Borracharia",
                 regiao: "Guarulhos|R. Mogi Guaçu, 218 - Taboão",
                 valor: "",
                 ano: "",
@@ -2080,7 +2111,7 @@
             // Transporte e Logística
             {
                 nome: "Pedro Delivery",
-                subgrupo: "",
+                sgrp: "",
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -2095,7 +2126,7 @@
 
             {
                 nome: "Tia Lia Transporte Escolar",
-                subgrupo: "Transporte Escolar",
+                sgrp: "Transporte Escolar",
                 regiao: "Zona Norte Parque Edu Chaves e Região",
                 valor: "",
                 ano: "",
@@ -2110,7 +2141,7 @@
 
             {
                 nome: "Tia Gleide Transporte Escolar",
-                subgrupo: "Transporte Escolar",
+                sgrp: "Transporte Escolar",
                 regiao: "Zona Norte Vila Zilda Furnas Tremembé e Região",
                 valor: "",
                 ano: "",
@@ -2124,7 +2155,7 @@
             },
             {
                 nome: "Van Executiva - Leonardo",
-                subgrupo: "Vans e Fretados",
+                sgrp: "Vans e Fretados",
                 regiao: "Grande São Paulo, Interior, Litoral",
                 valor: "",
                 ano: "",
@@ -2140,7 +2171,7 @@
 
             {
                 nome: "Leandro Carreto",
-                subgrupo: "Entregas e Mudanças",
+                sgrp: "Entregas e Mudanças",
                 regiao: "Grande São Paulo, Interior, Litoral",
                 valor: "",
                 ano: "",
@@ -2156,7 +2187,7 @@
            
             {
                 nome: "Carreto do Junior",
-                subgrupo: "Entregas e Mudanças",
+                sgrp: "Entregas e Mudanças",
                 regiao: "Grande São Paulo, Interior, Litoral",
                 valor: "",
                 ano: "",
@@ -2171,7 +2202,7 @@
 
             {
                 nome: "Beto Transportes",
-                subgrupo:"Entregas e Mudanças",
+                sgrp:"Entregas e Mudanças",
                 regiao: "Estado de São Paulo",
                 valor: "",
                 ano: "",
@@ -2186,7 +2217,7 @@
             
             {
                 nome: "Joel Mudanças|Transportes",
-                subgrupo:"Entregas e Mudanças",
+                sgrp:"Entregas e Mudanças",
                 regiao: "Estado de São Paulo",
                 valor: "",
                 ano: "",
@@ -2201,7 +2232,7 @@
 
             {
                 nome: "Malta Transportes|Michael",
-                subgrupo:"Entregas e Mudanças",
+                sgrp:"Entregas e Mudanças",
                 regiao: "Grande São Paulo, Interior, Litoral",
                 valor: "",
                 ano: "",
@@ -2218,7 +2249,7 @@
             // Tecnologia e Manutenção
             {
                 nome: "BaruSolutions",
-                subgrupo: "Suporte Tecnologia",
+                sgrp: "Suporte Tecnologia",
                 regiao: "Grande São Paulo e Remoto",
                 valor: "",
                 ano: "",
@@ -2233,7 +2264,7 @@
 
             {
                 nome: "MX Assistência Técnica Conserto de Celulares Tablets",
-                subgrupo: ["Conserto Celular","Suporte Tecnologia"],
+                sgrp: ["Conserto Celular","Suporte Tecnologia"],
                 regiao: "Tucuruvi Zona Norte",
                 valor: "",
                 ano: "",
@@ -2249,7 +2280,7 @@
 
             {
                 nome: "HelpTec Eletrodomésticos",
-                subgrupo: "Assistência Técnica",
+                sgrp: "Assistência Técnica",
                 regiao: "Jaçanã  - Zona Norte",
                 valor: "",
                 ano: "",
@@ -2264,7 +2295,7 @@
 
             {
                 nome: "Universo Assistência Técnica",
-                subgrupo: "Assistência Técnica",
+                sgrp: "Assistência Técnica",
                 regiao: "Zona Norte",
                 valor: "",
                 ano: "",
@@ -2280,7 +2311,7 @@
 
            {
                 nome: "EGELMAQ – ASSISTÊNCIA TÉCNICA",
-                subgrupo: "Assistência Técnica",
+                sgrp: "Assistência Técnica",
                 regiao: "Vila Maria - Zona Norte",
                 valor: "",
                 ano: "",
@@ -2301,7 +2332,7 @@
             // Gastronomia e Alimentação
             {
                 nome: "Petite Loli e Belle Amélie - Cestas, Bolos & Doces",
-                subgrupo: ["Bolos, Doces e Confeitaria","Buffet"],
+                sgrp: ["Bolos, Doces e Confeitaria","Buffet"],
                 regiao: "São Paulo - Guarulhos e Região (A consultar)",
                 valor: "",
                 ano: "",
@@ -2318,7 +2349,7 @@
 
              {
                 nome: "Castro Digital - Marketing e Eventos ",
-                subgrupo: ["Fotografia, Vídeo e Ensaios", "Marketing Digital e Redes Sociais"],
+                sgrp: ["Fotografia, Vídeo e Ensaios", "Marketing Digital e Redes Sociais"],
                 regiao: "Grande São Paulo - Brasil",
                 valor: "",
                 ano: "",
@@ -2334,7 +2365,7 @@
 
              {
                 nome: "LUNNA – Agência Criativa | Natália Trindade ",
-                subgrupo: ["Fotografia, Vídeo e Ensaios", "Marketing Digital e Redes Sociais"],
+                sgrp: ["Fotografia, Vídeo e Ensaios", "Marketing Digital e Redes Sociais"],
                 regiao: "Grande São Paulo - Brasil",
                 valor: "",
                 ano: "",
@@ -2350,7 +2381,7 @@
 
            {
                 nome: "Pegoretta Festas Espaço e Decoração ",
-                subgrupo: ["Decoração e Organização de Eventos","Buffet","Espaços e Salões"],
+                sgrp: ["Decoração e Organização de Eventos","Buffet","Espaços e Salões"],
                 regiao: "Guarulhos - São Paulo",
                 valor: "",
                 ano: "",
@@ -2366,7 +2397,7 @@
 
             {
                 nome: "Arena Los Hermanos - Quadra| Eventos| Escola de Futebol ",
-                subgrupo: ["Decoração e Organização de Eventos","Espaços e Salões"],
+                sgrp: ["Decoração e Organização de Eventos","Espaços e Salões"],
                 regiao: "Tucuruvi|Jaçanã, São Paulo - São Paulo",
                 valor: "",
                 ano: "",
@@ -2383,7 +2414,7 @@
 
            {
                 nome: "Chacára São Paulo",
-                subgrupo: ["Decoração e Organização de Eventos","Buffet","Espaços e Salões"],
+                sgrp: ["Decoração e Organização de Eventos","Buffet","Espaços e Salões"],
                 regiao: "Mairiporã - São Paulo",
                 valor: "",
                 ano: "",
@@ -2399,7 +2430,7 @@
 
              {
                 nome: "Cordeiro's Decoração",
-                subgrupo: ["Decoração e Organização de Eventos"],
+                sgrp: ["Decoração e Organização de Eventos"],
                 regiao: "Toda SP e Grande SP",
                 valor: "",
                 ano: "",
@@ -2415,7 +2446,7 @@
              
             {
                 nome: "Karina Mariano Assessoria Cerimonial",
-                subgrupo: ["Decoração e Organização de Eventos"],
+                sgrp: ["Decoração e Organização de Eventos"],
                 regiao: "Guarulhos e Região da Capital SP.",
                 valor: "",
                 ano: "",
@@ -2431,7 +2462,7 @@
               
             {
                 nome: "Regiane Galha|Fotógrafa de Família",
-                subgrupo: ["Fotografia, Vídeo e Ensaios"],
+                sgrp: ["Fotografia, Vídeo e Ensaios"],
                 regiao: "Guarulhos e Região da Capital SP.",
                 valor: "",
                 ano: "",
@@ -2448,7 +2479,7 @@
 
             {
                 nome: "Anderson Viana Fotográfia",
-                subgrupo: ["Fotografia, Vídeo e Ensaios"],
+                sgrp: ["Fotografia, Vídeo e Ensaios"],
                 regiao: "Guarulhos e Região da Capital SP.",
                 valor: "",
                 ano: "",
@@ -2464,7 +2495,7 @@
 
             {
                 nome: "Solange Decoração",
-                subgrupo: ["Decoração e Organização de Eventos"],
+                sgrp: ["Decoração e Organização de Eventos"],
                 regiao: "Zona Norte e Proximidades",
                 valor: "",
                 ano: "",
@@ -2480,7 +2511,7 @@
 
             {
                 nome: "UpaLele Festas",
-                subgrupo: ["Decoração e Organização de Eventos"],
+                sgrp: ["Decoração e Organização de Eventos"],
                 regiao: "Grande São Paulo",
                 valor: "",
                 ano: "",
@@ -2496,7 +2527,7 @@
 
             {
                 nome: "Casa Nogueira Salgados e Refeições",
-                subgrupo: ["Salgados e Festas","Marmitas e Refeições"],
+                sgrp: ["Salgados e Festas","Marmitas e Refeições"],
                 regiao: "São Paulo - Zona Norte e Proximidades",
                 valor: "",
                 ano: "",
@@ -2512,7 +2543,7 @@
             
             {
                 nome: "Kimi Temakeria e Sushi 🍣🍱",
-                subgrupo: ["Salgados e Festas","Marmitas e Refeições"],
+                sgrp: ["Salgados e Festas","Marmitas e Refeições"],
                 regiao: "São Paulo - Zona Norte e Proximidades",
                 valor: "",
                 ano: "",
@@ -2527,7 +2558,7 @@
 
             {
                 nome: "Pizzaria Anchieta ",
-                subgrupo: ["Salgados e Festas","Marmitas e Refeições"],
+                sgrp: ["Salgados e Festas","Marmitas e Refeições"],
                 regiao: "Rua Maranhão Jd Felicidade |Zona Norte e Proximidades",
                 valor: "",
                 ano: "",
@@ -2543,7 +2574,7 @@
 
              {
                 nome: "Comida Caseira Vovó Ly",
-                subgrupo: ["Salgados e Festas","Marmitas e Refeições"],
+                sgrp: ["Salgados e Festas","Marmitas e Refeições"],
                 regiao: "São Paulo - Zona Norte e Proximidades",
                 valor: "",
                 ano: "",
@@ -2558,7 +2589,7 @@
 
             {
                 nome: "Delícias da Deh - Bolachas Caseiras",
-                subgrupo: ["Bolos, Doces e Confeitaria","Buffet"],
+                sgrp: ["Bolos, Doces e Confeitaria","Buffet"],
                 regiao: "Tucuruvi|Jaçanã- Zona Norte e proximidades",
                 valor: "",
                 ano: "",
@@ -2573,7 +2604,7 @@
 
             {
                 nome: "Mi&Dé Bolos & Doces",
-                subgrupo: ["Bolos, Doces e Confeitaria","Buffet"],
+                sgrp: ["Bolos, Doces e Confeitaria","Buffet"],
                 regiao: "Guarulhos - Grande São Paulo - Interior - Litoral",
                 valor: "",
                 ano: "",
@@ -2603,9 +2634,9 @@
         const searchInput = document.getElementById('searchInput');
         const closeAllBtn = document.getElementById('closeAllBtn');
 
-        let grupoAtual = null;
+        let grpAtual = null;
         let categoriaAtual = null;
-        let subgrupoAtual = null;
+        let sgrpAtual = null;
 
         function atualizarURL(paramsObj) {
             const novaUrl = new URL(window.location.origin + window.location.pathname);
@@ -2619,29 +2650,29 @@
             window.history.replaceState({}, '', novaUrl);
         }
 
-        function carregarGrupos() {
+        function carregargrps() {
             groupsContainer.innerHTML = '';
             estruturaCategorias.forEach(item => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'group-btn';
-                btn.innerHTML = `<span class="icon">${item.icone}</span><span>${item.grupo}</span>`;
+                btn.innerHTML = `<span class="icon">${item.icone}</span><span>${item.grp}</span>`;
 
                 btn.addEventListener('click', () => {
                     document.querySelectorAll('.group-btn').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
-                    abrirGrupo(item);
-                    atualizarURL({ grupo: item.grupo });
+                    abrirgrp(item);
+                    atualizarURL({ grp: item.grp });
                 });
 
                 groupsContainer.appendChild(btn);
             });
         }
 
-        function renderizarListaSubgrupos(listaSubgrupos) {
+        function renderizarListasgrps(listasgrps) {
             subgroupsContainer.innerHTML = '';
 
-            listaSubgrupos.forEach(sub => {
+            listasgrps.forEach(sub => {
                 const subBtn = document.createElement('button');
                 subBtn.type = 'button';
                 subBtn.className = 'subgroup-btn';
@@ -2652,9 +2683,9 @@
                     subBtn.classList.add('active');
                     abrirProfissionais(sub);
                     atualizarURL({
-                        grupo: grupoAtual,
+                        grp: grpAtual,
                         categoria: categoriaAtual,
-                        subgrupo: sub
+                        sgrp: sub
                     });
                 });
 
@@ -2664,27 +2695,27 @@
 
         function abrirCategoria(categoriaObj) {
             categoriaAtual = categoriaObj.nome;
-            subgrupoAtual = null;
+            sgrpAtual = null;
             resultsSection.style.display = 'none';
             subgroupsSublabel.style.display = 'block';
             subgroupsSublabel.textContent = `3. Escolha a especialidade em "${categoriaObj.nome}":`;
-            renderizarListaSubgrupos(categoriaObj.subgrupos);
+            renderizarListasgrps(categoriaObj.sgrps);
         }
 
-        function abrirGrupo(itemGrupo) {
-            grupoAtual = itemGrupo.grupo;
+        function abrirgrp(itemgrp) {
+            grpAtual = itemgrp.grp;
             categoriaAtual = null;
-            subgrupoAtual = null;
+            sgrpAtual = null;
             resultsSection.style.display = 'none';
             categoriesList.innerHTML = '';
             subgroupsContainer.innerHTML = '';
 
-            if (Array.isArray(itemGrupo.categorias) && itemGrupo.categorias.length > 0) {
-                subgroupsTitle.textContent = `2. Escolha a categoria em "${itemGrupo.grupo}":`;
+            if (Array.isArray(itemgrp.categorias) && itemgrp.categorias.length > 0) {
+                subgroupsTitle.textContent = `2. Escolha a categoria em "${itemgrp.grp}":`;
                 categoriesList.style.display = 'flex';
                 subgroupsSublabel.style.display = 'none';
 
-                itemGrupo.categorias.forEach(cat => {
+                itemgrp.categorias.forEach(cat => {
                     const catBtn = document.createElement('button');
                     catBtn.type = 'button';
                     catBtn.className = 'subgroup-btn';
@@ -2695,7 +2726,7 @@
                         catBtn.classList.add('active');
                         abrirCategoria(cat);
                         atualizarURL({
-                            grupo: grupoAtual,
+                            grp: grpAtual,
                             categoria: cat.nome
                         });
                         subgroupsContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2704,19 +2735,19 @@
                     categoriesList.appendChild(catBtn);
                 });
             } else {
-                subgroupsTitle.textContent = `2. Opções em "${itemGrupo.grupo}":`;
+                subgroupsTitle.textContent = `2. Opções em "${itemgrp.grp}":`;
                 categoriesList.style.display = 'none';
                 subgroupsSublabel.style.display = 'none';
-                renderizarListaSubgrupos(itemGrupo.subgrupos || []);
+                renderizarListasgrps(itemgrp.sgrps || []);
             }
 
             subgroupsSection.style.display = 'block';
             subgroupsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
-        function abrirProfissionais(subgrupo) {
-            subgrupoAtual = subgrupo;
-            selectedSubgroupTitle.textContent = `Indicados em: ${subgrupo}`;
+        function abrirProfissionais(sgrp) {
+            sgrpAtual = sgrp;
+            selectedSubgroupTitle.textContent = `Indicados em: ${sgrp}`;
             searchInput.value = '';
 
             resultsSection.style.display = 'block';
@@ -2743,9 +2774,9 @@
             professionalsList.innerHTML = '';
 
             const filtrados = profissionais.filter(prof => {
-                const mesmoSubgrupo = Array.isArray(prof.subgrupo)
-                    ? prof.subgrupo.includes(subgrupoAtual)
-                    : prof.subgrupo === subgrupoAtual;
+                const mesmosgrp = Array.isArray(prof.sgrp)
+                    ? prof.sgrp.includes(sgrpAtual)
+                    : prof.sgrp === sgrpAtual;
 
                 const regiaoTexto = prof.regiao ? prof.regiao.toLowerCase() : '';
                 const valorTexto = prof.valor ? prof.valor.toLowerCase() : '';
@@ -2762,7 +2793,7 @@
                                   kmTexto.includes(termo) ||
                                   instagramTexto.includes(termo) ||
                                   emailTexto.includes(termo);
-                return mesmoSubgrupo && bateBusca;
+                return mesmosgrp && bateBusca;
             });
 
             if (filtrados.length === 0) {
@@ -2796,20 +2827,24 @@ let midiaHTML = '';
                     const videoId = extrairIdYouTube(prof.midia);
                     midiaHTML += `<div class="card-midia-container" style="margin: 10px 0;">`;
 
-                    if (videoId) {
-                        const capaAlta = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
-                        const capaPadrao = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+                     if (videoId) {
+                  const capaPrincipal = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+                  const capaAlternativa = `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`;
 
-                        midiaHTML += `
-                            <a href="${prof.midia}" target="_blank" rel="noopener noreferrer" style="display: block; border-radius: 8px; overflow: hidden; margin-bottom: 8px; aspect-ratio: 16 / 9; background-color: #0f172a;">
-                                <img src="${capaAlta}"
-                                     alt="Capa do vídeo de ${prof.nome}"
-                                     loading="lazy"
-                                     onerror="this.onerror=null; this.src='${capaPadrao}';"
-                                     style="width: 100%; height: 100%; object-fit: cover; display: block;">
-                            </a>
-                        `;
-                    }
+                 midiaHTML += `
+                 <a href="${prof.midia}" target="_blank" rel="noopener noreferrer" style="display: block; border-radius: 8px; overflow: hidden; margin-bottom: 8px; aspect-ratio: 16 / 9; background-color: #0f172a;">
+                 <img src="${capaPrincipal}"
+                 alt="Capa do vídeo de ${prof.nome}"
+                 loading="lazy"
+                 onerror="this.onerror=null; this.src='${capaAlternativa}';"
+                 style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                 </a>
+              `;
+              } 
+
+
+                  
+
 
                     midiaHTML += `<a href="${prof.midia}" target="_blank" rel="noopener noreferrer" class="btn-social" style="background-color: #ff0000; color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem;">▶️ Fotos / Vídeos</a>`;
                     midiaHTML += `</div>`;
@@ -2833,7 +2868,7 @@ let midiaHTML = '';
                     extraLinksHTML += `</div>`;
                 }
 
-                const mensagemWhatsApp = encodeURIComponent(`Olá ${prof.nome.trim()}, vi sua indicação na área de ${subgrupoAtual} no UfindHere!`);
+                const mensagemWhatsApp = encodeURIComponent(`Olá ${prof.nome.trim()}, vi sua indicação na área de ${sgrpAtual} no UfindHere!`);
 
                 card.innerHTML = `
                     <div>
@@ -2879,31 +2914,31 @@ let midiaHTML = '';
         closeAllBtn.addEventListener('click', () => {
             resultsSection.style.display = 'none';
             document.querySelectorAll('#subgroupsContainer .subgroup-btn').forEach(b => b.classList.remove('active'));
-            subgrupoAtual = null;
+            sgrpAtual = null;
             atualizarURL({
-                grupo: grupoAtual,
+                grp: grpAtual,
                 categoria: categoriaAtual
             });
         });
 
         searchInput.addEventListener('input', renderizarCards);
 
-        carregarGrupos();
+        carregargrps();
 
        // Direcionamento automático via URL ao carregar a página
         window.addEventListener('DOMContentLoaded', () => {
             const params = new URLSearchParams(window.location.search);
-            const grupoParam = params.get('grupo');
+            const grpParam = params.get('grp');
             const categoriaParam = params.get('categoria');
-            const subgrupoParam = params.get('subgrupo');
+            const sgrpParam = params.get('sgrp');
 
             const normalizar = (str) => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
-            if (grupoParam) {
-                const alvoGrupo = normalizar(grupoParam);
-                const botoesGrupo = document.querySelectorAll('#groupsContainer > div, #groupsContainer button');
-                for (let btn of botoesGrupo) {
-                    if (normalizar(btn.textContent).includes(alvoGrupo)) {
+            if (grpParam) {
+                const alvogrp = normalizar(grpParam);
+                const botoesgrp = document.querySelectorAll('#groupsContainer > div, #groupsContainer button');
+                for (let btn of botoesgrp) {
+                    if (normalizar(btn.textContent).includes(alvogrp)) {
                         btn.click();
                         btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         break;
@@ -2922,15 +2957,15 @@ let midiaHTML = '';
                 }
             }
 
-            if (subgrupoParam) {
-                const alvoSub = normalizar(subgrupoParam);
-                const botoesGrupo = document.querySelectorAll('#groupsContainer > div, #groupsContainer button');
+            if (sgrpParam) {
+                const alvoSub = normalizar(sgrpParam);
+                const botoesgrp = document.querySelectorAll('#groupsContainer > div, #groupsContainer button');
                 let encontrou = false;
 
-                for (let btnGrupo of botoesGrupo) {
-                    btnGrupo.click();
+                for (let btngrp of botoesgrp) {
+                    btngrp.click();
 
-                    // Subgrupos diretos do grupo
+                    // sgrps diretos do grp
                     const botoesSubDiretos = document.querySelectorAll('#subgroupsContainer .subgroup-btn, #subgroupsContainer button, #subgroupsContainer > div');
                     for (let btnSub of botoesSubDiretos) {
                         if (normalizar(btnSub.textContent).includes(alvoSub)) {
@@ -2942,7 +2977,7 @@ let midiaHTML = '';
                     }
                     if (encontrou) break;
 
-                    // Subgrupos dentro das categorias de Produtos e Serviços
+                    // sgrps dentro das categorias de Produtos e Serviços
                     const botoesCat = document.querySelectorAll('#categoriesList .subgroup-btn, #categoriesList button');
                     for (let btnCat of botoesCat) {
                         btnCat.click();
